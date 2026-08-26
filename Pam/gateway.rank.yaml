@@ -5,48 +5,31 @@
 # thinkable: if true, driver can enable chain-of-thought reasoning
 
 models:
-  # rank 3: top-tier premium
-  # - rank: 3
-  #   name: claude-opus
-  #   budget: 0
-  #   thinkable: true
-  #   max_thinking_budget: 128000
-  #   max_tokens: 32000
+  # Anthropic-only ladder (ANTHROPIC_API_KEY). Sonnet is highest → used for
+  # prescan + review + rank-1 worker; Haiku is the cheap low-rank fallback.
 
-  # rank 2: work + control capable
-  - rank: 2
-    name: gemma4
-    budget: -1
-    thinkable: false   # 31b dense, Ollama Cloud, 42/42 sci bench validated
-  - rank: 2
-    name: qwen3-coder
-    budget: -1
-    thinkable: false   # 480b MoE, Ollama Cloud
+  # NOTE: some proxies require max_tokens > thinking budget; keep thinkable
+  # off for now (task doesn't request it) to avoid the inversion 400.
+
+  # rank 2: top-tier premium — uncomment to route prescan/review to Opus (costlier)
   # - rank: 2
-  #   name: claude-haiku
-  #   budget: 0
-  #   thinkable: true    # 250 avg tokens, fast 88s, thinkable w/ 16K budget
-  #   max_thinking_budget: 16384
-  #   max_tokens: 8192
+  #   name: claude-opus
+  #   budget: -1
+  #   thinkable: false
+  #   max_tokens: 16000
 
-  # rank 0: backup — reliable but slow
-  - rank: 0
-    name: deepseek-v3
-    budget: -1
-    thinkable: false   # v3.2 via Ollama Cloud
-  - rank: 0
-    name: kimi-k2
-    budget: -1
-    thinkable: false   # 1T MoE, Ollama Cloud
-  - rank: 0
-    name: qwen3-next-80b
-    budget: -1
-    thinkable: false   # 80b MoE, Ollama Cloud
-
-  # rank -1: can't use tools, fallback only
-  - rank: -1
-    name: gpt-oss
+  # rank 1: work + control capable
+  - rank: 1
+    name: claude-sonnet
     budget: -1
     thinkable: false
+    max_tokens: 8192
+
+  # rank 0: cheap fallback
+  - rank: 0
+    name: claude-haiku
+    budget: -1
+    thinkable: false
+    max_tokens: 8192
 
 connection_max: 10

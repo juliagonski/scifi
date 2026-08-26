@@ -58,8 +58,13 @@ From: rockylinux:9
     # Initialize git-lfs
     git lfs install --system
 
-    # Micromamba
-    curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj -C /usr/local bin/micromamba
+    # Micromamba (arch-aware: linux-64 on x86_64, linux-aarch64 on arm64)
+    case "$(uname -m)" in
+        x86_64)  MAMBA_ARCH=linux-64 ;;
+        aarch64|arm64) MAMBA_ARCH=linux-aarch64 ;;
+        *) echo "Unsupported arch: $(uname -m)" >&2; exit 1 ;;
+    esac
+    curl -Ls https://micro.mamba.pm/api/micromamba/${MAMBA_ARCH}/latest | tar -xvj -C /usr/local bin/micromamba
     mkdir -p /opt/micromamba
     /usr/local/bin/micromamba shell init -s bash -r /opt/micromamba
 

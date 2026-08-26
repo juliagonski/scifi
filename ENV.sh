@@ -5,8 +5,9 @@ export PATH=$BASEDIR:$PATH
 export TMPDIR=${TMPDIR:-/tmp}
 
 ## Paths
-# export APPTAINER=/cvmfs/atlas.cern.ch/repo/containers/sw/apptainer/x86_64-el10/current/bin/apptainer
-export APPTAINER=$(which apptainer)
+# Prefer a local apptainer binary; fall back to the cluster CVMFS path when none is installed
+# (e.g. macOS dev boxes, where apptainer cannot run natively).
+export APPTAINER=$(command -v apptainer || echo /cvmfs/atlas.cern.ch/repo/containers/sw/apptainer/x86_64-el10/current/bin/apptainer)
 export SIF=$BASEDIR/Kam/rl9_micromamba_0.sif
 export OVERLAY=$BASEDIR/F/F.overlay.img
 export FDIR=$BASEDIR/F

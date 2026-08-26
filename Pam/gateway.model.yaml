@@ -1,33 +1,23 @@
 model_list:
-  # ── claude-haiku (Bedrock + Anthropic) ──
-  # - model_name: claude-haiku
-  #   litellm_params:
-  #     model: bedrock/converse/us.anthropic.claude-haiku-4-5-20251001-v1:0
-  #     api_key: os.environ/BEDROCK_API_KEY
-  #     aws_region_name: us-east-2
-  #   model_info:
-  #     priority: 0
-  # - model_name: claude-haiku
-  #   litellm_params:
-  #     model: anthropic/claude-haiku-4-5-20251001
-  #     api_key: os.environ/ANTHROPIC_API_KEY
-  #   model_info:
-  #     priority: 1
-
-  # ── claude-opus (Bedrock + Anthropic) ──
-  # - model_name: claude-opus
-  #   litellm_params:
-  #     model: bedrock/converse/us.anthropic.claude-opus-4-6-v1
-  #     api_key: os.environ/BEDROCK_API_KEY
-  #     aws_region_name: us-east-2
-  #   model_info:
-  #     priority: 0
-  # - model_name: claude-opus
-  #   litellm_params:
-  #     model: anthropic/claude-opus-4-6
-  #     api_key: os.environ/ANTHROPIC_API_KEY
-  #   model_info:
-  #     priority: 1
+  # ── Claude via an Anthropic-compatible proxy ──
+  # Set ANTHROPIC_BASE_URL (proxy endpoint) and ANTHROPIC_API_KEY (token) in
+  # .secret.sh. Works with any Anthropic-format gateway; model IDs below are
+  # Bedrock-style but adjust to whatever your proxy exposes.
+  - model_name: claude-opus
+    litellm_params:
+      model: anthropic/us.anthropic.claude-opus-4-8
+      api_base: os.environ/ANTHROPIC_BASE_URL
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-sonnet
+    litellm_params:
+      model: anthropic/us.anthropic.claude-sonnet-4-6
+      api_base: os.environ/ANTHROPIC_BASE_URL
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-haiku
+    litellm_params:
+      model: anthropic/us.anthropic.claude-haiku-4-5-20251001-v1:0
+      api_base: os.environ/ANTHROPIC_BASE_URL
+      api_key: os.environ/ANTHROPIC_API_KEY
 
   # ── gemma4 (Ollama Cloud) ──
   - model_name: gemma4
